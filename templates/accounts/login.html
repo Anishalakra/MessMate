@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card login-card shadow-lg">
+
+                <div class="card-header text-center">
+
+                    <h2>
+                        <i class="fa-solid fa-user-lock"></i>
+                        Student Login
+                    </h2>
+
+                    <p class="mb-0">
+                        Login to your Mess Feedback Account
+                    </p>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+
+                        {% for field in form %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                {{ field.label }}
+                            </label>
+
+
+                            {{ field }}
+
+
+                            {% if field.errors %}
+                            <div class="error-message">
+
+                                {% for error in field.errors %}
+                                    {{ error }}
+                                {% endfor %}
+
+                            </div>
+                            {% endif %}
+
+
+                        </div>
+
+                        {% endfor %}
+
+
+
+                        {% if form.non_field_errors %}
+
+                        <div class="error-message text-center">
+
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+
+                        </div>
+
+                        {% endif %}
+
+
+
+                        <button type="submit" class="btn btn-primary w-100 mt-3">
+
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Login
+
+                        </button>
+
+
+                    </form>
+
+
+                    <hr>
+
+
+                    <p class="text-center">
+
+                        Don't have an account?
+
+                        <a href="{% url 'register' %}">
+                            Register Here
+                        </a>
+
+                    </p>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

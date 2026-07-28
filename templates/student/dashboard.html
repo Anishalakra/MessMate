@@ -1,0 +1,669 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:#f4f7fb;
+}
+
+.dashboard{
+    padding:40px 0;
+}
+
+.profile-card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.profile-header{
+    background:linear-gradient(135deg,#0d6efd,#6610f2);
+    color:white;
+    text-align:center;
+    padding:35px;
+}
+
+.profile-header i{
+    font-size:70px;
+    margin-bottom:15px;
+}
+
+.info-card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+.meal-card{
+    border:none;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.meal-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.leave-alert{
+    border-radius:15px;
+}
+
+</style>
+
+
+<div class="container dashboard">
+
+<div class="row">
+
+
+<!-- Profile Section -->
+
+<div class="col-lg-4">
+
+
+<div class="card profile-card">
+
+
+<div class="profile-header">
+
+<i class="fas fa-user-graduate"></i>
+
+<h3>
+{{ request.user.username }}
+</h3>
+
+<p>
+Student Dashboard
+</p>
+
+
+</div>
+
+
+<div class="card-body">
+
+
+<a href="{% url 'apply_leave' %}"
+class="btn btn-primary w-100">
+
+<i class="fas fa-calendar-plus"></i>
+
+Apply Leave
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- Information Section -->
+
+<div class="col-lg-8">
+
+
+{% if leave %}
+
+<div class="alert alert-danger leave-alert">
+
+
+<h4>
+🚫 Leave Approved
+</h4>
+
+
+<p>
+Your leave has been approved by the Warden.
+</p>
+
+
+<b>From:</b> {{ leave.from_date }}
+
+<br>
+
+
+<b>To:</b> {{ leave.to_date }}
+
+
+<p class="text-danger mt-2">
+
+You cannot submit mess feedback during this leave period.
+
+</p>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+<div class="card info-card">
+
+
+<div class="card-header bg-primary text-white">
+
+<h4>
+Student Information
+</h4>
+
+</div>
+
+
+
+<div class="card-body">
+
+
+<table class="table">
+
+
+<tr>
+
+<th>
+Enrollment No
+</th>
+
+<td>
+{{ profile.enrollment_no }}
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<th>
+Branch
+</th>
+
+<td>
+{{ profile.branch }}
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<th>
+Year
+</th>
+
+<td>
+{{ profile.year }}
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<th>
+Hostel
+</th>
+
+<td>
+{{ profile.hostel_name }}
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<th>
+Room Number
+</th>
+
+<td>
+{{ profile.room_number }}
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<th>
+Phone
+</th>
+
+<td>
+{{ profile.phone }}
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<th>
+Verification Status
+</th>
+
+
+<td>
+
+{% if profile.is_verified %}
+
+<span class="badge bg-success">
+
+✔ Verified
+
+</span>
+
+
+{% else %}
+
+
+<span class="badge bg-danger">
+
+Pending
+
+</span>
+
+
+{% endif %}
+
+
+</td>
+
+
+</tr>
+
+
+</table>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<hr class="my-5">
+
+
+
+<h2 class="mb-4">
+
+🍽️ Today's Meals
+
+</h2>
+
+
+
+<div class="row">
+
+
+
+<!-- Breakfast -->
+
+
+<div class="col-md-4">
+
+
+<div class="card meal-card shadow">
+
+
+<div class="card-body text-center">
+
+
+<h1>
+🍞
+</h1>
+
+
+<h4>
+Breakfast
+</h4>
+
+
+
+{% if leave %}
+
+
+<button class="btn btn-secondary">
+
+Leave Active
+
+</button>
+
+
+{% else %}
+
+
+<a href="{% url 'give_feedback' %}?meal=breakfast"
+class="btn btn-success">
+
+Give Feedback
+
+</a>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<!-- Lunch -->
+
+
+<div class="col-md-4">
+
+
+<div class="card meal-card shadow">
+
+
+<div class="card-body text-center">
+
+
+<h1>
+🍛
+</h1>
+
+
+<h4>
+Lunch
+</h4>
+
+
+
+{% if leave %}
+
+
+<button class="btn btn-secondary">
+
+Leave Active
+
+</button>
+
+
+{% else %}
+
+
+<a href="{% url 'give_feedback' %}?meal=lunch"
+class="btn btn-success">
+
+Give Feedback
+
+</a>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<!-- Dinner -->
+
+
+<div class="col-md-4">
+
+
+<div class="card meal-card shadow">
+
+
+<div class="card-body text-center">
+
+
+<h1>
+🍽️
+</h1>
+
+
+<h4>
+Dinner
+</h4>
+
+
+
+{% if leave %}
+
+
+<button class="btn btn-secondary">
+
+Leave Active
+
+</button>
+
+
+{% else %}
+
+
+<a href="{% url 'give_feedback' %}?meal=dinner"
+class="btn btn-success">
+
+Give Feedback
+
+</a>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<hr class="my-5">
+
+
+
+<div class="text-center">
+
+
+{% if profile.is_verified %}
+
+
+<h3 class="text-success">
+
+✔ Verified Student
+
+</h3>
+
+
+{% else %}
+
+
+<h3 class="text-danger">
+
+Waiting for Warden Approval
+
+</h3>
+
+
+{% endif %}
+
+
+</div>
+
+
+
+</div>
+
+
+{% endblock %}
+<hr class="my-5">
+
+<div class="card shadow-lg border-0">
+
+    <div class="card-header bg-dark text-white">
+
+        <h4 class="mb-0">
+            📝 My Feedback History
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        {% if feedbacks %}
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-primary">
+
+                    <tr>
+
+                        <th>Date</th>
+                        <th>Meal</th>
+                        <th>Food</th>
+                        <th>Rating</th>
+                        <th>Reason</th>
+                        <th>Suggestion</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for feedback in feedbacks %}
+
+                    <tr>
+
+                        <td>
+                            {{ feedback.date }}
+                        </td>
+
+                        <td>
+                            {{ feedback.get_meal_type_display }}
+                        </td>
+
+                        <td>
+                            {{ feedback.food_name }}
+                        </td>
+
+                        <td>
+
+                            {% if feedback.rating == "very_good" %}
+
+                            <span class="badge bg-success">
+                                😊 Very Good
+                            </span>
+
+                            {% elif feedback.rating == "good" %}
+
+                            <span class="badge bg-primary">
+                                🙂 Good
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-danger">
+                                😞 Bad
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if feedback.reason %}
+                                {{ feedback.reason }}
+                            {% else %}
+                                --
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if feedback.comment %}
+                                {{ feedback.comment }}
+                            {% else %}
+                                --
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="alert alert-warning text-center">
+
+            <h5>No Feedback Submitted Yet</h5>
+
+            <p class="mb-0">
+
+                You haven't submitted any feedback yet.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>

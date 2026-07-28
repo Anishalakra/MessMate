@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="py-5 mt-5">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <!-- Left Side -->
+
+            <div class="col-lg-6 text-start">
+    <img src="{% static 'css/images/mess.png' %}"
+         class="img-fluid rounded shadow hero-img"
+         alt="About MessMate">
+</div>
+
+            <!-- Right Side -->
+
+            <div class="col-lg-6">
+
+                <h5 class="text-primary fw-bold">
+                    ABOUT MESSMATE
+                </h5>
+
+                <h2 class="fw-bold mb-4">
+                    Smart Hostel Mess Feedback System
+                </h2>
+
+                <p class="text-muted">
+
+                    MessMate is a web-based hostel mess feedback system
+                    designed to improve food quality and student satisfaction.
+                    Students can submit feedback for breakfast, lunch, and
+                    dinner, while wardens and mess administrators can monitor
+                    reports and take quick action.
+
+                </p>
+
+                <div class="row mt-4">
+
+                    <div class="col-6 mb-3">
+
+                        <h3 class="text-primary fw-bold">
+                            24/7
+                        </h3>
+
+                        <p>Feedback Available</p>
+
+                    </div>
+
+                    <div class="col-6 mb-3">
+
+                        <h3 class="text-primary fw-bold">
+                            100%
+                        </h3>
+
+                        <p>Digital Process</p>
+
+                    </div>
+
+                </div>
+
+                <a href="{% url 'register' %}"
+                   class="btn btn-primary mt-3">
+
+                    Get Started
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Features -->
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                Why Choose MessMate?
+            </h2>
+
+            <p class="text-muted">
+                Making hostel food management easier and smarter.
+            </p>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-chat-dots-fill"></i>
+
+                    <h5>Daily Feedback</h5>
+
+                    <p>
+                        Students can submit feedback after every meal.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <h5>Student Verification</h5>
+
+                    <p>
+                        Warden approves genuine hostel students.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-bar-chart-fill"></i>
+
+                    <h5>Reports</h5>
+
+                    <p>
+                        View feedback reports for better decisions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="feature-card">
+
+                    <i class="bi bi-emoji-smile-fill"></i>
+
+                    <h5>Better Food</h5>
+
+                    <p>
+                        Improve food quality through student opinions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+
+
+
+
+
+

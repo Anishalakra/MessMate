@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.leave-section{
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#f5f7fa,#dbeafe);
+    padding:40px 15px;
+}
+
+.leave-card{
+    width:100%;
+    max-width:650px;
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+    animation:fadeIn .6s ease;
+}
+
+.leave-header{
+    background:linear-gradient(90deg,#0d6efd,#6610f2);
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.leave-header i{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+.leave-body{
+    background:white;
+    padding:35px;
+}
+
+.leave-body label{
+    font-weight:600;
+    margin-bottom:5px;
+}
+
+.leave-body input,
+.leave-body select,
+.leave-body textarea{
+    border-radius:10px !important;
+    margin-bottom:15px;
+}
+
+.btn-submit{
+    width:100%;
+    border-radius:12px;
+    padding:12px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.back-btn{
+    width:100%;
+    margin-top:15px;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+
+<div class="leave-section">
+
+<div class="card leave-card">
+
+<div class="leave-header">
+
+<i class="fa-solid fa-file-circle-plus"></i>
+
+<h2>Apply Leave</h2>
+
+<p class="mb-0">
+Submit your leave request easily.
+</p>
+
+</div>
+
+<div class="leave-body">
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button type="submit"
+class="btn btn-primary btn-submit">
+
+<i class="fa-solid fa-paper-plane"></i>
+
+Submit Leave
+
+</button>
+
+</form>
+
+<a href="{% url 'student_dashboard' %}"
+class="btn btn-outline-secondary back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back to Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

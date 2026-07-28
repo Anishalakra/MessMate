@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="row justify-content-center">
+
+<div class="col-md-7">
+
+<div class="card shadow-lg">
+
+<div class="card-header bg-primary text-white">
+
+<h3 class="text-center">
+🍽️ Today's Mess Feedback
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<!-- Meal -->
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Meal
+
+</label>
+
+{{ form.meal_type }}
+
+</div>
+
+<!-- Food Name -->
+
+<div class="mb-3">
+
+<label class="form-label">
+
+What are you eating today?
+
+</label>
+
+{{ form.food_name }}
+
+</div>
+
+<!-- Rating -->
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Rate Today's Food
+
+</label>
+
+{{ form.rating }}
+
+</div>
+
+<!-- Reason -->
+
+<div class="mb-3" id="reason-box">
+
+<label class="form-label">
+
+Reason (Only if Bad)
+
+</label>
+
+{{ form.reason }}
+
+</div>
+
+<!-- Comment -->
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Suggestions (Optional)
+
+</label>
+
+{{ form.comment }}
+
+</div>
+
+<div class="d-grid">
+
+<button class="btn btn-success">
+
+Submit Feedback
+
+</button>
+
+</div>
+
+<br>
+
+<div class="text-center">
+
+<a href="{% url 'student_dashboard' %}"
+
+class="btn btn-secondary">
+
+⬅ Back
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const rating=document.getElementById("rating");
+
+const reason=document.getElementById("reason-box");
+
+reason.style.display="none";
+
+rating.addEventListener("change",function(){
+
+if(this.value=="bad"){
+
+reason.style.display="block";
+
+}
+
+else{
+
+reason.style.display="none";
+
+}
+
+});
+
+</script>
+
+{% endblock %}
